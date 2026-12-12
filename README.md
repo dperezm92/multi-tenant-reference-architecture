@@ -22,6 +22,7 @@ flowchart TD
     A["Users, APIs and background workloads"] --> B["Trusted ingress and identity verification"]
     B --> C["Tenant context resolution"]
     C --> D["Membership and access policy"]
+    D -->|Denied| X["Reject request"]
     subgraph Kernel["Multi-Tenant Kernel"]
         T["Tenant registry and lifecycle"]
         M["Membership and tenant identity"]
@@ -30,8 +31,9 @@ flowchart TD
     T --> C
     M --> D
     R --> C
-    D --> P["Platform services"]
-    D --> E["Business domains"]
+    D -->|Authorized| Z["Authorized tenant context"]
+    Z --> P["Platform services"]
+    Z --> E["Business domains"]
     P --> I["Tenant-aware infrastructure adapters"]
     E --> I
     R --> I
@@ -86,6 +88,10 @@ An authenticated user belongs to multiple organizations and selects one workspac
 - [AWS SaaS Lens](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html)
 - [Microsoft Azure — Multitenant architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview)
 - [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+## Related portfolio studies
+
+[Browse the engineering knowledge base and related architecture studies](https://github.com/dperezm92/agentic-engineering-knowledge-base).
 
 ---
 
